@@ -1,0 +1,10 @@
+class Solution:
+    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+        dic={}
+        for x in strs:
+            obj="".join(sorted(x))
+            if obj in dic:
+                dic[obj].append(x)
+            else:
+                dic[obj]=[x]
+        return [x for x in dic.values()]
